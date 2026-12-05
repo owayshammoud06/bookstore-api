@@ -26,10 +26,3 @@ class Borrow extends Model
         return $this->hasMany(BorrowItem::class);
     }
 }
-/*
-git status
-git add .
-git commit -m "In Table Borrow add Colum "name" "
-git push
-
-*/

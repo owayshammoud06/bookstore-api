@@ -64,6 +64,7 @@ class DatabaseSeeder extends Seeder
         for ($i = 0; $i < 20; $i++) {
             $borrowDate = now()->subDays(rand(1, 30));
             $borrow = Borrow::create([
+                'name' => fake()->sentence(2),
                 'user_id' => $allUserIds[array_rand($allUserIds)],
                 'borrow_date' => $borrowDate->toDateString(),
                 'location' => fake()->city(),
