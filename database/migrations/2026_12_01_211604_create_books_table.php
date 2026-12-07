@@ -14,12 +14,14 @@ return new class extends Migration
         Schema::create('books', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->text('description');
+            $table->text('description')->nullable();
             $table->decimal('price', 8, 2);
             $table->unsignedInteger('quantity')->default(0);
             $table->foreignId('author_id')->constrained();
             $table->foreignId('category_id')->constrained();
             $table->timestamps();
+
+            $table->unique(['title', 'author_id']);
         });
     }
 
