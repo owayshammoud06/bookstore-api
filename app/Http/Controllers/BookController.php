@@ -19,6 +19,8 @@ class BookController extends Controller
         ]);
         $wordSearch = $request->input('search', '');
         $books = Book::search($wordSearch);
-        return  BookResource::collection($books);
+        return  BookResource::collection($books)
+            ->response()
+            ->setEncodingOptions(JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 }
