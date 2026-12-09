@@ -2,18 +2,23 @@
 
 use App\Http\Controllers\AuthorController;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\JsonApi\Concerns\ResolvesJsonApiElements;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
-
 use App\Http\Controllers\AuthController;
+///////لتجربة التوكن 
+Route:: get('auth',function(){
+    return response()->json([
+'message'=>'success'],201);})->middleware('auth:sanctum');
 
 
-
-
-Route::get('/books', [BookController::class, 'index']);
 
 Route::get('/authors', [AuthorController::class, 'index']);
+
 Route::get('/books', [BookController::class, 'index']);
 
 Route::post('/register', [AuthController::class, 'register']);
+
 Route::post('/login', [AuthController::class, 'login']);
+
+Route::post('/logout',[AuthController::class,'logout'])->middleware('auth:sanctum');

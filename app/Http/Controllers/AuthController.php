@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use GuzzleHttp\Promise\RejectedPromise;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -10,50 +11,57 @@ class AuthController extends Controller
 {
     
         public function register(Request $request){
-        $validated= $request->validate([
+         $request->validate([
                 'name'=>'required|String',
-                'email' => 'required|email|String',
-                'password' => 'Required|min:8|max:100',
+                'email' => 'required|email|String|unique:users,email',
+                'password' => 'required|min:8|max:100|confirmed',
                 'phone' =>'required|String|min:7',
+                
+            ]);
+           $users= User::create([
+                'name'=>$request->name,
+                'email'=>$request->email,
+                'password'=>Hash::make($request->password) ,
+                'phone'=>$request->phone,
                 'is_admin'=>'false',
             ]);
-            $isCreated=false;
-            User::create([
-                
-                'name'=>$validated['name'],
-                'email'=>$validated['email'],
-                'password'=>$validated['password'],
-                'phone'=>$validated['phone'],
-            ]);
-            $isCreated=true;
-            
-    
+            $token=$users->createToken('auth_token')->plainTextToken;
+
     return Response()->json([
-        'isCreated'=>$isCreated,
         'message'=>'created successfully',
-       'email' => $validated['email'],
-    ], 200);
+       'User' => $users,
+    ], 201);
         }
 
+
+
         public function login(Request $request){
-            $validation=$request->validate([
+            $request->validate([
                 'email'=>'required|email',
-                'password'=>'required|string|min:8',
+                'password'=>'required|string',
             ]);
-          $user=  User::where('email',$validation['email'])->first();//للوصول الى الايميل في الداتا 
+          $user=  User::where('email',$request->email)->first();//للوصول الى الايميل في الداتا 
           /////////اذا كانت كلمة السر غير متطابقة المشفرة او المستخدم غير موجود
           if(!$user || ! Hash::check($request->password,$user->password)){
 
 return response()->json([
-    'message'=>'you have an error in password or email '
+    'message'=>'Invalid password or Email '
 ],401);
           }
+          $token= $user->createToken('auth_token')->plainTextToken;
             return response()->json([
-                'message'=>'login successfully'
+                'message'=>'login successfully',
+                'User'=>$user,
+                'Token'=>$token
             ],200);
-          
-            
 
+        }
+
+        public function logout(Request $request){
+            $request->user()->currentAccessToken()->delete();
+            return response()->json([
+                'message'=>'Logged Out Successfully',
+            ],200);
         }
 
 
