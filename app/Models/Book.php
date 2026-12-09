@@ -32,7 +32,7 @@ class Book extends Model
         return $this->belongsTo(Author::class);
     }
 
-  static  public function search(?string $wordSearch = null)
+    static  public function search(?string $wordSearch = null)
     {
 
         $query = self::query();
@@ -41,7 +41,7 @@ class Book extends Model
         }
         $query->with(['author', 'category']);
         $query->latest();
-        return  $query->paginate(12);
+        return  $query->paginate(12)->withQueryString();
     }
 }
 
