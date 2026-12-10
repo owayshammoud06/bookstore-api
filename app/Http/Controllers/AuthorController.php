@@ -17,7 +17,7 @@ class AuthorController extends Controller
             'searchAuthor' => ['nullable', 'regex:/^[\p{Arabic}a-zA-Z\s]+$/u'],
         ]);
 
-        $wordsearch = $request->input('searchAuthor', '');
+        $wordsearch = $request->input('search', '');
         $Author = Author::search($wordsearch);
 
 

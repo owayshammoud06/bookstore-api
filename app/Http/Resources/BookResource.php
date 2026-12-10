@@ -15,7 +15,9 @@ class BookResource extends JsonResource
                 'id' => $this->id,
                 'name' => $this->title,
                 'description' => $this?->description,
-                'author' => $this-> whenLoaded('author' , fn()=> $this->author->name) 
+                'price' => $this?->price,
+                'CopiesBook'=>$this->stock,
+                'author' => $this->whenLoaded('author', fn() => $this->author->name),
             ];
     }
 }
