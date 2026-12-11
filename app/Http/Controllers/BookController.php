@@ -23,4 +23,54 @@ class BookController extends Controller
             ->response()
             ->setEncodingOptions(JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
+
+    public function store(Request $request){
+       $validated= $request->validate([
+            'title'=>'required|string|min:1|max:255|unique:books,title',
+            'description'=>'string|sometimes|nullable',
+            'price'=>'required|numeric|min:0',
+            'quantity'=>'required|min:0|integer',
+            'author_id'   => 'required|integer|exists:authors,id',
+            'category_id' => 'required|integer|exists:categories,id',
+        ]);
+       $book= Book::create([
+        'title'=>$validated['title'],
+        'description'=>$validated['description'] ?? null,
+        'price'=>$validated['price'],
+        'quantity'=>$validated['quantity'],
+        'author_id'   => $validated['author_id'],
+        'category_id' => $validated['category_id'],
+       ]);
+       return response()->json([
+        'message'=>'Create new Book Successfully',
+        'Book'=>$book
+       ],201);
+    }
+    public function destroy(Book $book){
+        /////////////////بده تعديل لحماية الاستعارات لازم نفحص انه الكتاب ما حدا مستعيره قبل الحذف
+
+        $book->delete();
+        return response()->json([
+            'book'=>$book,
+            'message'=>'Book deleted Successfully',
+        ],200);
+
+    }
+    public function update(Request $request , Book $book){
+        $validated=$request->validate([
+            'title'=>      'sometimes|required|string|min:1|max:255',
+            'description'=>'sometimes|required|nullable|string',
+            'price'=>      'sometimes|required|numeric|min:0',
+            'quantity'=>   'sometimes|required|min:0|integer',
+            'author_id'=>  'sometimes|required|integer|exists:authors,id',
+            'category_id'=>'sometimes|required|integer|exists:categories,id',
+        ]);
+        $book->update($validated);
+        return response()->json([
+            'message'=>'Updated successfully',
+            'book'=>$book->fresh(),
+        ],200);
+
+    }
+
 }

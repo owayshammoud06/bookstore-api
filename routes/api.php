@@ -22,3 +22,9 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
 Route::post('/logout',[AuthController::class,'logout'])->middleware('auth:sanctum');
+
+Route::post('/store',[BookController::class,'store']);
+
+Route::delete('/delete/{book}',[BookController::class,'destroy']);
+
+Route::put('/update/{book}',[BookController::class,'update']);

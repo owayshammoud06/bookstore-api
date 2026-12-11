@@ -13,9 +13,9 @@ class AuthController extends Controller
         public function register(Request $request){
          $request->validate([
                 'name'=>'required|String',
-                'email' => 'required|email|String|unique:users,email',
-                'password' => 'required|min:8|max:100|confirmed',
-                'phone' =>'required|String|min:7',
+                'email' => 'required|email|string|unique:users,email',
+                'password' =>'required|min:8|max:100|confirmed',
+                'phone' =>'required|String|min:7|unique:users,phone',
                 
             ]);
            $users= User::create([
@@ -23,13 +23,14 @@ class AuthController extends Controller
                 'email'=>$request->email,
                 'password'=>Hash::make($request->password) ,
                 'phone'=>$request->phone,
-                'is_admin'=>'false',
+                'is_admin'=>false,
             ]);
             $token=$users->createToken('auth_token')->plainTextToken;
 
-    return Response()->json([
+    return response()->json([
         'message'=>'created successfully',
-       'User' => $users,
+       'user' => $users,
+       'token'=>$token
     ], 201);
         }
 
@@ -37,22 +38,22 @@ class AuthController extends Controller
 
         public function login(Request $request){
             $request->validate([
-                'email'=>'required|email',
+                'phone' =>  'required|String|min:7',
                 'password'=>'required|string',
             ]);
-          $user=  User::where('email',$request->email)->first();//للوصول الى الايميل في الداتا 
+          $user=  User::where('phone',$request->phone)->first();//للوصول الى الايميل في الداتا 
           /////////اذا كانت كلمة السر غير متطابقة المشفرة او المستخدم غير موجود
           if(!$user || ! Hash::check($request->password,$user->password)){
 
 return response()->json([
-    'message'=>'Invalid password or Email '
+    'message'=>'Invalid password or Phone Number '
 ],401);
           }
           $token= $user->createToken('auth_token')->plainTextToken;
             return response()->json([
                 'message'=>'login successfully',
-                'User'=>$user,
-                'Token'=>$token
+                'user'=>$user,
+                'token'=>$token
             ],200);
 
         }
