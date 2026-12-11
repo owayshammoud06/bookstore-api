@@ -1,59 +1,46 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Bookstore Management RESTful API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A back-end RESTful API built with **Laravel 12** and **MySQL** to power a university Bookstore platform (serving a Flutter mobile client alongside a Laravel web admin dashboard).
 
-## About Laravel
+## Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Back-End:** PHP, Laravel 12
+- **Database:** MySQL (Eloquent ORM, Migrations, Factories & Seeders)
+- **Authentication:** Laravel Sanctum (Token-based API Auth)
+- **API Documentation:** Dedoc Scramble (OpenAPI / Swagger)
+- **Tools:** Git, GitHub, Postman
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Database Schema
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Normalized relational schema covering 6 core tables:
 
-## Learning Laravel
+- `users` (`is_admin` role flag, unique `email` & `phone`)
+- `authors` & `categories`
+- `books` (composite unique index on `title` + `author_id`, price & stock `quantity`)
+- `borrows` & `borrow_items` (tracking borrow dates, payment status, due dates, and return dates)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Implemented Features
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Authentication:** Token-based login via Laravel Sanctum (`POST /api/login`).
+- **Books, Authors & Categories APIs:** Paginated endpoints (`GET /api/books`, `GET /api/authors`, `GET /api/categories`) with keyword search and query-string preservation.
+- **Optimized JSON Responses:** Structured Eloquent API Resources (`BookResource`, `AuthorResource`, `CategoryResource`) using conditional relationship loading (`whenLoaded`) to prevent redundant payloads and N+1 issues.
+- **Interactive API Docs:** Auto-generated OpenAPI documentation configured with `dedoc/scramble` and modular Markdown guides in `/documentation`.
 
-## Laravel Sponsors
+## In Progress
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- Borrowing workflow endpoints (`BorrowController`, user borrow history)
+- Combined mobile home feed endpoint for the Flutter client
+- Role-based `AdminMiddleware` and Web Admin Dashboard
 
-### Premium Partners
+## Local Setup
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+git clone [https://github.com/owayshammoud06/bookstore-api.git](https://github.com/owayshammoud06/bookstore-api.git)
+cd bookstore-api
+composer install
+cp .env.example .env
+php artisan key:generate
+# Configure DB_* credentials in .env, then run:
+php artisan migrate:fresh --seed
+php artisan serve
+```
