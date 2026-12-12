@@ -17,15 +17,17 @@ class Author extends Model
         return $this->hasMany(Book::class);
     }
 
-    public static function search(?string $AuthorToSearch = null)
+    public static function search(?string $authorToSearch = null)
     {
 
         $query = self::query();
-        if ($AuthorToSearch) {
-            $query->where("name", "LIKE", "%{$AuthorToSearch}%");
+        trim($authorToSearch);
+
+        if ($authorToSearch) {
+            $query->where("name", "LIKE", "%{$authorToSearch}%");
         }
         $query->with('books');
         $query->latest();
-        return $query->paginate(12)->withQueryString();
+        return $query->get();
     }
 }

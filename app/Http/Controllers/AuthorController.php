@@ -12,12 +12,11 @@ class AuthorController extends Controller
 
     public function index(Request $request)
     {
-
         $request->validate([
-            'searchAuthor' => ['nullable', 'regex:/^[\p{Arabic}a-zA-Z\s]+$/u'],
+            'searchAuthor' => ['nullable', 'string', 'max:100', 'regex:/^[\p{Arabic}a-zA-Z0-9\s.\'-]+$/u'],
         ]);
 
-        $wordsearch = $request->input('search', '');
+        $wordsearch = $request->input('searchAuthor', '');
         $Author = Author::search($wordsearch);
 
 
