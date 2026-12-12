@@ -1,0 +1,37 @@
+warning: in the working copy of '.gitignore', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'bootstrap/app.php', CRLF will be replaced by LF the next time Git touches it
+[1mdiff --git a/.gitignore b/.gitignore[m
+[1mindex b71b1ea..bcc22fa 100644[m
+[1m--- a/.gitignore[m
+[1m+++ b/.gitignore[m
+[36m@@ -22,3 +22,5 @@[m
+ Homestead.json[m
+ Homestead.yaml[m
+ Thumbs.db[m
+[32m+[m
+[32m+[m[32mscripts/[m
+[1mdiff --git a/bootstrap/app.php b/bootstrap/app.php[m
+[1mindex 1b0807a..17ba664 100644[m
+[1m--- a/bootstrap/app.php[m
+[1m+++ b/bootstrap/app.php[m
+[36m@@ -12,6 +12,7 @@[m
+         health: '/up',[m
+     )[m
+     ->withMiddleware(function (Middleware $middleware): void {[m
+[32m+[m[32m        $middleware->trustProxies(at: '*');[m
+         //[m
+     })[m
+     ->withExceptions(function (Exceptions $exceptions): void {[m
+[1mdiff --git a/phpunit.xml b/phpunit.xml[m
+[1mindex e7f0a48..cefbd3f 100644[m
+[1m--- a/phpunit.xml[m
+[1m+++ b/phpunit.xml[m
+[36m@@ -21,7 +21,7 @@[m
+         <env name="APP_ENV" value="testing"/>[m
+         <env name="APP_MAINTENANCE_DRIVER" value="file"/>[m
+         <env name="BCRYPT_ROUNDS" value="4"/>[m
+[31m-        <env name="BROADCAST_CONNECTION" value="null"/>[m
+[32m+[m[32m        <env name="BROADCAST_CONNECTION" value="null"/>`[m
+         <env name="CACHE_STORE" value="array"/>[m
+         <env name="DB_CONNECTION" value="sqlite"/>[m
+         <env name="DB_DATABASE" value=":memory:"/>[m

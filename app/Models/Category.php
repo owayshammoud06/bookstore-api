@@ -26,8 +26,7 @@ class Category extends Model
             $query->where("name", "LIKE", "%{$categoryName}%");
         }
 
-        $query->with('books');
         $query->latest();
-        return $query->paginate(12)->withQueryString();
+        return $query->get();
     }
 }

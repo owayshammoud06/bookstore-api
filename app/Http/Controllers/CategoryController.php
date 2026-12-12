@@ -21,14 +21,15 @@ class CategoryController extends Controller
                 'nullable',
                 'string',
                 'regex:/^[a-zA-Z\s]+$/',
-                'exists:categories,name',
             ],
         ]);
 
         $wordSearch = $request->input('search', '');
         $categories = Category::search($wordSearch);
+        
         return  CategoryResource::collection($categories)
-            ->response()
-            ->setEncodingOptions(JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        ->additional(['status' =>true])
+        ->response()
+        ->setEncodingOptions(JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 }

@@ -8,3 +8,4 @@ use App\Http\Controllers\CategoryController;
 Route::get('/books', [BookController::class, 'index']);
 Route::get('/authors', [AuthorController::class, 'index']);
 Route::get('/categories', [CategoryController::class, 'index']);
+Route::get('/books/{book}', [BookController::class, 'show' ]) ->name('books.show');

@@ -31,33 +31,42 @@ class DatabaseSeeder extends Seeder
         User::factory(15)->create();
         $allUserIds = User::pluck('id')->toArray();
 
-        // 2. المؤلفين (10 مؤلفين)
-        $authorIds = [];
-        for ($i = 0; $i < 10; $i++) {
-            $authorIds[] = Author::create(['name' => fake()->name()])->id;
-        }
-
-        // 3. التصنيفات (6 تصنيفات)
+        // 2. التصنيفات (6 تصنيفات ثابتة بنفس الترتيب)
         $categoryNames = ['Software Engineering', 'Databases', 'Algorithms', 'Networks', 'AI & Data', 'Cybersecurity'];
-        $categoryIds = [];
         foreach ($categoryNames as $catName) {
-            $categoryIds[] = Category::firstOrCreate(['name' => $catName])->id;
+            Category::firstOrCreate(['name' => $catName]);
         }
 
-        // 4. الكتب (25 كتاب)
+        // 3. المؤلفين والكتب الحقيقية من ملف books.json
+        $jsonPath = database_path('seeders/data/books.json');
+        $booksData = json_decode(file_get_contents($jsonPath), true);
+
         $books = [];
-        for ($i = 0; $i < 25; $i++) {
-            $books[] = Book::create([
-                'title' => fake()->sentence(3),
-                'description' => fake()->paragraph(),
-                'price' => fake()->randomFloat(2, 15, 90),
-                'quantity' => rand(0, 15),
-                'author_id' => $authorIds[array_rand($authorIds)],
-                'category_id' => $categoryIds[array_rand($categoryIds)],
+        foreach ($booksData as $item) {
+            $author = Author::firstOrCreate([
+                'name' => mb_substr($item['author'], 0, 255),
             ]);
+
+            $category = Category::firstOrCreate([
+                'name' => $item['category'],
+            ]);
+
+            $books[] = Book::firstOrCreate(
+                [
+                    'title' => mb_substr($item['title'], 0, 255),
+                    'author_id' => $author->id,
+                ],
+                [
+                    'description' => $item['description'],
+                    'price' => fake()->randomFloat(2, 15, 90),
+                    'quantity' => rand(0, 15),
+                    'cover_path' => $item['cover_path'] ?? 'books/default.jpg',
+                    'category_id' => $category->id,
+                ]
+            );
         }
 
-        // 5. الاستعارات وتفاصيلها (20 فاتورة × 2-3 كتب = ~50 سطر بـ borrow_items)
+        // 4. الاستعارات وتفاصيلها (20 فاتورة × 2-3 كتب = ~50 سطر بـ borrow_items)
         $statuses = ['active', 'returned'];
         $paymentStatuses = ['paid', 'unpaid'];
 
