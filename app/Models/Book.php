@@ -2,9 +2,7 @@
 
 namespace App\Models;
 
-use GuzzleHttp\Psr7\Query;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
 
 class Book extends Model
 {
@@ -51,6 +49,7 @@ class Book extends Model
         if ($wordSearch) {
 
             $query->where(function ($subQuery)  use ($wordSearch) {
+                //هاتلي الكتاب إذا كلمة البحث موجودة بعنوان الكتاب، أو موجودة باسم تصنيفه
                 $subQuery->where('title', 'LIKE', "%{$wordSearch}%")->orWhereHas('category', fn($q) => $q->where('name', 'LIKE', "%{$wordSearch}%"));
             });
         }
@@ -58,7 +57,7 @@ class Book extends Model
         if ($category_id) {
             $query->where('category_id', $category_id);
         }
-
+        // مع كل كتاب برجع بيانات المولف و التصنيف     
         $query->with(['author', 'category']);
         $query->latest();
         // ورتبهم من الأحدث للأقدم (12 كتاب بالصفحة).

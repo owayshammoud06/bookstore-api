@@ -25,8 +25,7 @@ class Category extends Model
         if ($categoryName) {
             $query->where("name", "LIKE", "%{$categoryName}%");
         }
-
         $query->latest();
-        return $query->get();
+        return $query->paginate()->withQueryString();
     }
 }

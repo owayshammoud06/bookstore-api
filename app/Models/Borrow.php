@@ -25,9 +25,4 @@ class Borrow extends Model
     {
         return $this->hasMany(BorrowItem::class);
     }
-
-    
-
-
-
 }
