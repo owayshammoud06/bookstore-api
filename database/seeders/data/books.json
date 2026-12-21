@@ -1,0 +1,212 @@
+[
+  {
+    "title": "Software Engineering",
+    "author": "Roger S. Pressman",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: Software Engineering.",
+    "cover_path": "books/book_1.jpg"
+  },
+  {
+    "title": "Transactions on Engineering Technologies",
+    "author": "Sio-Iong Ao",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: Transactions on Engineering Technologies.",
+    "cover_path": "books/book_2.jpg"
+  },
+  {
+    "title": "Accelerate",
+    "author": "Nicole Forsgren",
+    "category": "Software Engineering",
+    "description": "This book goes into depth on research that shows how DevOps techniques can make technology organizations more effective. Fundamentally, they can help create generative team cultures which in turn leads to higher performance, better retention and better outcomes. The book shares multiple years of research from the State of DevOps reports.",
+    "cover_path": "books/book_3.jpg"
+  },
+  {
+    "title": "Object-Oriented Software Engineering",
+    "author": "Ivar Jacobson",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: Object-Oriented Software Engineering.",
+    "cover_path": "books/book_4.jpg"
+  },
+  {
+    "title": "Software project management",
+    "author": "Bob Hughes",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: Software project management.",
+    "cover_path": "books/book_5.jpg"
+  },
+  {
+    "title": "Database systems",
+    "author": "Peter Rob",
+    "category": "Databases",
+    "description": "A practical and comprehensive reference book on Databases: Database systems.",
+    "cover_path": "books/book_6.jpg"
+  },
+  {
+    "title": "Database Design for Mere Mortals",
+    "author": "Michael J. Hernandez",
+    "category": "Databases",
+    "description": "A practical and comprehensive reference book on Databases: Database Design for Mere Mortals.",
+    "cover_path": "books/book_7.jpg"
+  },
+  {
+    "title": "Fundamentals of database systems",
+    "author": "Ramez Elmasri",
+    "category": "Databases",
+    "description": "\"This book introduces the fundamental concepts necessary for designing, using, and implementing database systems and database applications. Our presentation stresses the fundamentals of database modeling and design, the languages and models provided by the database management systems, and database system implementation techniques\"--Page vii.",
+    "cover_path": "books/book_8.jpg"
+  },
+  {
+    "title": "SQL for Dummies",
+    "author": "Allen G. Taylor",
+    "category": "Databases",
+    "description": "Learn SQL the fun and easy way -- no programming experience needed!  SQL For Dummies, 7th Edition, shows programmers and web developers how to use SQL to build relational databases and get valuable information from them. This book covers the core features of the SQL language. Topics covered include how to use SQL to structure a DBMS and implement a database design; secure a database; and retrieve information from a database. This edition will be revised to reflect the new enhancements of SQL/XML:2008.   The latest update of the perennial bestselling SQL For Dummies, which has sold more than 210,000 units in six editions.  SQL is the most popular database language in the world  Covers creating, accessing, manipulating, maintaining, and storing information in relational database management systems (DBMS) such as Access, Oracle, SQL Server, and MySQL.  Includes new content on using SQL with XML to power data-driven web sites and using SQL with Access 2010  Whether you're daunted by databa",
+    "cover_path": "books/book_9.jpg"
+  },
+  {
+    "title": "Principles of distributed database systems",
+    "author": "M. Tamer Özsu",
+    "category": "Databases",
+    "description": "In the Second Edition of this distributed database systems text, the authors address new and emerging issues in the field while maintaining the key features and characteristics of the First Edition. The text has been revised and updated to reflect changes in the field. This comprehensive text focuses on concepts and technical issues while exploring the development of distributed database management systems (DBMS).\r\n\r\nPrinciples of Distributed Database Systems presents distributed database systems within the framework of distributed data processing in general, rather than as a problem in isolation.",
+    "cover_path": "books/book_10.jpg"
+  },
+  {
+    "title": "Algorithms to Live By",
+    "author": "Brian Christian",
+    "category": "Algorithms",
+    "description": "Algorithms to Live By looks at the simple, precise algorithms that computers use to solve the complex 'human' problems that we face, and discovers what they can tell us about the nature and origin of the mind.\r\n\r\nAn audiobook version can be found at [here][1]\r\n\r\n\r\n  [1]: https://archive.org/details/AlgorithmstoLiveBy",
+    "cover_path": "books/book_11.jpg"
+  },
+  {
+    "title": "The art of computer programming",
+    "author": "Donald Knuth",
+    "category": "Algorithms",
+    "description": "A practical and comprehensive reference book on Algorithms: The art of computer programming.",
+    "cover_path": "books/book_12.jpg"
+  },
+  {
+    "title": "Introduction to Algorithms",
+    "author": "Thomas H. Cormen",
+    "category": "Algorithms",
+    "description": "This book provides a comprehensive introduction to the modern study of computer algorithms. It presents many algorithms and covers them in considerable depth, yet makes their design and analysis accessible to all levels of readers. We have tried to keep explanations elementary without sacrificing depth of coverage or mathematical rigor. Each chapter presents an algorithm, a design technique, an application area, or a related topic. Algorithms are described in English and in a \"pseudocode\" designed to be readable by anyone who has done a little programming. The book contains over 260 figrues illustrating how the algorithms work. Since we emphasize efficiency as a design criterion, we include careful analyses of the running times of all our algorithms. The text is intended primarily for use in undergraduate or graduate courses in algorithms or data structures. Because it discusses engineering issues in algorithm design, as well as mathematical aspects, it is equally well suited for self-",
+    "cover_path": "books/book_13.jpg"
+  },
+  {
+    "title": "Hello world",
+    "author": "Hannah Fry",
+    "category": "Algorithms",
+    "description": "\"Hello World takes us on a tour through the good, the bad, and the downright ugly of the algorithms that surround us on a daily basis. Mathematician Hannah Fry reveals their inner workings, showing us how algorithms are written and implemented, and demonstrates the ways in which human bias can literally be written into the code. By weaving in relatable, real world stories with accessible explanations of the underlying mathematics that power algorithms, Hello World helps us to determine their power, expose their limitations, and examine whether they really are improvement on the human systems they replace.\"--",
+    "cover_path": "books/book_14.jpg"
+  },
+  {
+    "title": "Grokking Algorithms",
+    "author": "Aditya Y. Bhargava",
+    "category": "Algorithms",
+    "description": "\"Grokking Algorithms is a fully illustrated, friendly guide that teaches you how to apply common algorithms to the practical problems you face every day as a programmer. You'll start with sorting and searching and, as you build up your skills in thinking algorithmically, you'll tackle more complex concerns such as data compression and artificial intelligence. Each carefully presented example includes helpful diagrams and fully annotated code samples in Python.\"--Publisher's desription.",
+    "cover_path": "books/book_15.jpg"
+  },
+  {
+    "title": "Hacking",
+    "author": "Jon Erickson",
+    "category": "Networks",
+    "description": "Hacking is the art of creative problem solving, whether that means finding an unconventional solution to a difficult problem or exploiting holes in sloppy programming. Many people call themselves hackers, but few have the strong technical foundation needed to really push the envelope.\r\n\r\nRather than merely showing how to run existing exploits, author Jon Erickson explains how arcane hacking techniques actually work. To share the art and science of hacking in a way that is accessible to everyone, Hacking: The Art of Exploitation, 2nd Edition introduces the fundamentals of C programming from a hacker's perspective.\r\n\r\nThe included LiveCD provides a complete Linux programming and debugging environment-all without modifying your current operating system. Use it to follow along with the book's examples as you fill gaps in your knowledge and explore hacking techniques on your own. Get your hands dirty debugging code, overflowing buffers, hijacking network communications, bypassing protection",
+    "cover_path": "books/book_16.jpg"
+  },
+  {
+    "title": "Hacking for Dummies",
+    "author": "Kevin Beaver",
+    "category": "Networks",
+    "description": "While you're reading this, a hacker could be prying and spying his way into your company's IT systems, sabotaging your operations, stealing confidential information, shutting down your Web site, or wreaking havoc in other diabolical ways. Hackers For Dummies helps you hack into a hacker's mindset and take security precautions to help you avoid a hack attack. It outlines computer hacker tricks and techniques you can use to assess the security of your own information systems, find security vulnerabilities, and fix them before malicious and criminal hackers can exploit them. It covers:    Hacking methodology and researching public information to see what a hacker can quickly learn about your operations  Social engineering (how hackers manipulate employees to gain information and access), physical security, and password vulnerabilities  Network infrastructure, including port scanners, SNMP scanning, banner grabbing, scanning, and wireless LAN vulnerabilities  Operating systems, including W",
+    "cover_path": "books/book_17.jpg"
+  },
+  {
+    "title": "Digital literacy",
+    "author": "Paul Gilster",
+    "category": "Networks",
+    "description": "Digital Literacy isn't a book about how to get around the Internet. That ground has been amply covered. Digital Literacy provides Internet novices with the basic thinking skills and core competencies they'll need to thrive in an interactive environment so fundamentally different from passive media such as television or print.",
+    "cover_path": "books/book_18.jpg"
+  },
+  {
+    "title": "Hackers",
+    "author": "Steven Levy",
+    "category": "Networks",
+    "description": "Today, technology is cool. Owning the most powerful computer, the latest high-tech gadget, and the whizziest website is a status symbol on a par with having a flashy car or a designer suit. And a media obsessed with the digital explosion has reappropriated the term \"computer nerd\" so that it's practically synonymous with \"entrepreneur.\" Yet, a mere fifteen years ago, wireheads hooked on tweaking endless lines of code were seen as marginal weirdos, outsiders whose world would never resonate with the mainstream. That was before one pioneering work documented the underground computer revolution that was about to change our world forever.\r\n\r\nWith groundbreaking profiles of Bill Gates, Steve Wozniak, MIT's Tech Model Railroad Club, and more, Steven Levy's Hackers brilliantly captures a seminal moment when the risk takers and explorers were poised to conquer twentieth-century America's last great frontier. And in the Internet age, \"the hacker ethic\" -- first espoused here -- is alive and wel",
+    "cover_path": "books/book_19.jpg"
+  },
+  {
+    "title": "Computer Networks",
+    "author": "Andrew S. Tanenbaum",
+    "category": "Networks",
+    "description": "A contemporary, yet classic, introduction to today's key networking technologies\r\n\r\nComputer Networks, Fifth Edition, is the ideal introduction to the networking field. This bestseller reflects the latest networking technologies with a special emphasis on wireless networking, including 802.11, 802.16, Bluetooth™, and 3G cellular, paired with fixed-network coverage of ADSL, Internet over cable, gigabit Ethernet, MLPS, and peer-to-peer networks. Notably, this latest edition incorporates new coverage on 3G mobile phone networks, Fiber to the Home, RIFD, delay-tolerant networks, and 802.11 security, in addition to expanded material on Internet routing, multicasting, congestion control, quality of service, real-time transport, and content distribution.\r\n\r\nAuthors Andrew Tanenbaum and Davis Wetherall describe the inner facets of the network, exploring its functionality from underlying hardware to applications, including:\r\n\r\n    Physical layer (e.g., copper, fiber, wireless, satellites, and I",
+    "cover_path": "books/book_20.jpg"
+  },
+  {
+    "title": "Surface Detail",
+    "author": "Iain Banks",
+    "category": "AI & Data",
+    "description": "It begins in the realm of the Real, where matter still matters.\r\n\r\nIt begins with a murder.\r\n\r\nAnd it will not end until the Culture has gone to war with death itself.\r\n\r\nLededje Y'breq is one of the Intagliated, her marked body bearing witness to a family shame, her life belonging to a man whose lust for power is without limit. Prepared to risk everything for her freedom, her release, when it comes, is at a price, and to put things right she will need the help of the Culture.\r\n\r\nBenevolent, enlightened and almost infinitely resourceful though it may be, the Culture can only do so much for any individual. With the assistance of one of its most powerful - and arguably deranged - warships, Lededje finds herself heading into a combat zone not even sure which side the Culture is really on. A war - brutal, far-reaching - is already raging within the digital realms that store the souls of the dead, and it's about to erupt into reality.\r\n\r\nIt started in the realm of the Real and that is where",
+    "cover_path": "books/book_21.jpg"
+  },
+  {
+    "title": "AI Engineering",
+    "author": "Chip Huyen",
+    "category": "AI & Data",
+    "description": "Recent breakthroughs in AI have not only increased demand for AI products, they've also lowered the barriers to entry for those who want to build AI products. The model-as-a-service approach has transformed AI from an esoteric discipline into a powerful development tool that anyone can use. Everyone, including those with minimal or no prior AI experience, can now leverage AI models to build applications. In this book, author Chip Huyen discusses AI engineering: the process of building applications with readily available foundation models.\r\n\r\nThe book starts with an overview of AI engineering, explaining how it differs from traditional ML engineering and discussing the new AI stack. The more AI is used, the more opportunities there are for catastrophic failures, and therefore, the more important evaluation becomes. This book discusses different approaches to evaluating open-ended models, including the rapidly growing AI-as-a-judge approach.\r\n\r\nAI application developers will discover how",
+    "cover_path": "books/book_22.jpg"
+  },
+  {
+    "title": "Accelerando",
+    "author": "Charles Stross",
+    "category": "AI & Data",
+    "description": "The Singularity. It is the era of the posthuman. Artificial intelligences have surpassed the limits of human intellect. Biotechnological beings have rendered people all but extinct. Molecular nanotechnology runs rampant, replicating and reprogramming at will. Contact with extraterrestrial life grows more imminent with each new day.\r\nStruggling to survive and thrive in this accelerated world are three generations of the Macx clan: Manfred, an entrepreneur dealing in intelligence amplification technology whose mind is divided between his physical environment and the Internet; his daughter, Amber, on the run from her domineering mother, seeking her fortune in the outer system as an indentured astronaut; and Sirhan, Amber's son, who finds his destiny linked to the fate of all of humanity.\r\n\r\nFor something is systematically dismantling the nine planets of the solar system. Something beyond human comprehension. Something that has no use for biological life in any form...",
+    "cover_path": "books/book_23.jpg"
+  },
+  {
+    "title": "Artificial intelligence",
+    "author": "Patrick Henry Winston",
+    "category": "AI & Data",
+    "description": "A practical and comprehensive reference book on AI & Data: Artificial intelligence.",
+    "cover_path": "books/book_24.jpg"
+  },
+  {
+    "title": "Understanding Artificial Intelligence",
+    "author": "Henry C. Mishkoff",
+    "category": "AI & Data",
+    "description": "What is artificial intelligence? Can it really imitate or even surpass human intelligence? How does it work... and where is it taking us?\r\n\r\nIn Understanding Artificial Intelligence, Henry C. Mishkoff guides you through the foundations, promises and realities of this fascinating discipline. Designed for curious readers, students or professionals wishing to understand AI without unnecessary jargon, this clear and structured book offers an exciting overview of the world of artificial intelligence.\r\n\r\nFrom expert systems to machines capable of understanding human language, via the basics of symbolic reasoning and the first industrial applications, this volume reveals the inner workings of the technologies that are shaping our future.\r\n\r\nWith a foreword by Edward A. Feigenbaum, a pioneering figure in the field, and contributions from Bruce G. Buchanan, this book stands out as a reference guide for anyone wishing to understand what it really means to “think like a machine”.\r\n\r\nA classic of ",
+    "cover_path": "books/book_25.jpg"
+  },
+  {
+    "title": "Social Engineering",
+    "author": "Christopher Hadnagy",
+    "category": "Cybersecurity",
+    "description": "Examines what social engineering is, the methods used by hackers to gather information, and ways to prevent social engineering threats.",
+    "cover_path": "books/book_26.jpg"
+  },
+  {
+    "title": "Linux Basics for Hackers",
+    "author": "OccupyTheWeb",
+    "category": "Cybersecurity",
+    "description": "\"Builds a foundation of Linux skills; this guide also addresses MySQL, postgresql, and Python scripting. Provides access to numerous real-world examples and hands-on exercises\"--",
+    "cover_path": "books/book_27.jpg"
+  },
+  {
+    "title": "Ghost in the wires",
+    "author": "Kevin D. Mitnick",
+    "category": "Cybersecurity",
+    "description": "Kevin Mitnick was the most elusive computer break-in artist in history. He accessed computers and networks at the world's biggest companies -- and however fast the authorities were, Mitnick was faster, sprinting through phone switches, computer systems, and cellular networks. He spent years skipping through cyberspace, always three steps ahead and labeled unstoppable. But for Kevin, hacking wasn't just about technological feats-it was an old fashioned confidence game that required guile and deception to trick the unwitting out of valuable information. Driven by a powerful urge to accomplish the impossible, Mitnick bypassed security systems and blazed into major organizations including Motorola, Sun Microsystems, and Pacific Bell. But as the FBI's net began to tighten, Kevin went on the run, engaging in an increasingly sophisticated cat and mouse game that led through false identities, a host of cities, plenty of close shaves, and an ultimate showdown with the Feds, who would stop at no",
+    "cover_path": "books/book_28.jpg"
+  },
+  {
+    "title": "Network Security",
+    "author": "Ankit Fadia",
+    "category": "Cybersecurity",
+    "description": "A practical and comprehensive reference book on Cybersecurity: Network Security.",
+    "cover_path": "books/book_29.jpg"
+  },
+  {
+    "title": "The Art of Deception",
+    "author": "Kevin D. Mitnick",
+    "category": "Cybersecurity",
+    "description": "The world's most infamous hacker offers an insider's view of the low-tech threats to high-tech security  Kevin Mitnick's exploits as a cyber-desperado and fugitive form one of the most exhaustive FBI manhunts in history and have spawned dozens of articles, books, films, and documentaries. Since his release from federal prison, in 1998, Mitnick has turned his life around and established himself as one of the most sought-after computer security experts worldwide. Now, in The Art of Deception, the world's most notorious hacker gives new meaning to the old adage, \"It takes a thief to catch a thief.\"  Focusing on the human factors involved with information security, Mitnick explains why all the firewalls and encryption protocols in the world will never be enough to stop a savvy grifter intent on rifling a corporate database or an irate employee determined to crash a system. With the help of many fascinating true stories of successful attacks on business and government, he illustrates just h",
+    "cover_path": "books/book_30.jpg"
+  }
+]
