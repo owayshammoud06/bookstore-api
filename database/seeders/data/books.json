@@ -208,5 +208,131 @@
     "category": "Cybersecurity",
     "description": "The world's most infamous hacker offers an insider's view of the low-tech threats to high-tech security  Kevin Mitnick's exploits as a cyber-desperado and fugitive form one of the most exhaustive FBI manhunts in history and have spawned dozens of articles, books, films, and documentaries. Since his release from federal prison, in 1998, Mitnick has turned his life around and established himself as one of the most sought-after computer security experts worldwide. Now, in The Art of Deception, the world's most notorious hacker gives new meaning to the old adage, \"It takes a thief to catch a thief.\"  Focusing on the human factors involved with information security, Mitnick explains why all the firewalls and encryption protocols in the world will never be enough to stop a savvy grifter intent on rifling a corporate database or an irate employee determined to crash a system. With the help of many fascinating true stories of successful attacks on business and government, he illustrates just h",
     "cover_path": "books/book_30.jpg"
+  },
+  {
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt",
+    "category": "Software Engineering",
+    "description": "The Pragmatic Programmer is one of those rare tech audiobooks you’ll listen, re-listen, and listen to again over the years. Whether you’re new to the field or an experienced practitioner, you’ll come away with fresh insights each and every time. \r\n\r\nDave Thomas and Andy Hunt wrote the first edition of this influential book in 1999 to help their clients create better software and rediscover the joy of coding. These lessons have helped a generation of programmers examine the very essence of software development, independent of any particular language, framework, or methodology, and the Pragmatic philosophy has spawned hundreds of books, screencasts, and audio books, as well as thousands of careers and success stories. \r\n\r\nNow, 20 years later, this new edition re-examines what it means to be a modern programmer. Topics range from personal responsibility and career development to architectural techniques for keeping your code flexible and easy to adapt and reuse. All the old favorite topic",
+    "cover_path": "books/book_31.jpg"
+  },
+  {
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann",
+    "category": "Databases",
+    "description": "Data is at the center of many challenges in system design today. Difficult issues need to be figured out, such as scalability, consistency, reliability, efficiency, and maintainability. In addition, we have an overwhelming variety of tools, including relational databases, NoSQL datastores, stream or batch processors, and message brokers. What are the right choices for your application? How do you make sense of all these buzzwords?\r\n\r\nIn this practical and comprehensive guide, author Martin Kleppmann helps you navigate this diverse landscape by examining the pros and cons of various technologies for processing and storing data. Software keeps changing, but the fundamental principles remain the same. With this book, software engineers and architects will learn how to apply those ideas in practice, and how to make full use of data in modern applications.\r\n\r\nPeer under the hood of the systems you already use, and learn how to use and operate them more effectively. Make informed decisions b",
+    "cover_path": "books/book_32.jpg"
+  },
+  {
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: Clean Code.",
+    "cover_path": "books/book_33.jpg"
+  },
+  {
+    "title": "The Mythical Man-Month",
+    "author": "Frederick P. Brooks Jr.",
+    "category": "Software Engineering",
+    "description": "Classic text on the human side of software engineering, containing essays on the management of software teams, projections about how computer languages and tools will evolve, and philosophical speculation. Unlike most other books about computing, Brooks' work has been remarkably enduring, remaining in print for at least four decades. The book is most famous for its statement of Brooks' Law: \"adding manpower to a late software project makes it later\".",
+    "cover_path": "books/book_34.jpg"
+  },
+  {
+    "title": "Refactoring",
+    "author": "Martin Fowler",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: Refactoring.",
+    "cover_path": "books/book_35.jpg"
+  },
+  {
+    "title": "Working Effectively with Legacy Code",
+    "author": "Michael C. Feathers",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: Working Effectively with Legacy Code.",
+    "cover_path": "books/book_36.jpg"
+  },
+  {
+    "title": "Software Architecture: The Hard Parts",
+    "author": "Neal Ford",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: Software Architecture: The Hard Parts.",
+    "cover_path": "books/book_37.jpg"
+  },
+  {
+    "title": "Database Internals",
+    "author": "Alex Petrov",
+    "category": "Databases",
+    "description": "A practical and comprehensive reference book on Databases: Database Internals.",
+    "cover_path": "books/book_38.jpg"
+  },
+  {
+    "title": "Staff Engineer",
+    "author": "Will Larson",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: Staff Engineer.",
+    "cover_path": "books/book_39.jpg"
+  },
+  {
+    "title": "Extreme Ownership",
+    "author": "Jocko Willink",
+    "category": "Leadership & Management",
+    "description": "Jocko Willink and Leif Babin served together in SEAL Task Unit Bruiser, the most highly decorated Special Operations unit from the war in Iraq. Through difficult months of sustained combat, Jocko, Leif and their SEAL brothers learned that leadership -- at every level -- is the most important thing on the battlefield. They started Echelon Front to teach these same leadership principles to companies across industries throughout the business world that want to build their own high-performance, winning teams. This book explains the SEAL leadership concepts crucial to accomplishing the most difficult missions in combat and how to apply them to any group, team, or organization. It provides the reader with Jocko and Leif's formula for success: the mindset and guiding principles that enable SEAL combat units to achieve extraordinary results. It demonstrates how to apply these directly to business and life to likewise achieve victory.",
+    "cover_path": "books/book_40.jpg"
+  },
+  {
+    "title": "A Philosophy of Software Design",
+    "author": "John Ousterhout",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: A Philosophy of Software Design.",
+    "cover_path": "books/book_41.jpg"
+  },
+  {
+    "title": "Why Programs Fail",
+    "author": "Andreas Zeller",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: Why Programs Fail.",
+    "cover_path": "books/book_42.jpg"
+  },
+  {
+    "title": "Code Complete",
+    "author": "Steve McConnell",
+    "category": "Software Engineering",
+    "description": "Take a strategic approach to software construction—and produce superior products—with this fully updated edition of Steve McConnell's critically praised and award-winning guide to software development best practices. Widely considered one of the best practical guides to programming, Steve McConnell's original CODE COMPLETE has been helping developers write better software for more than a decade. Now this classic book has been fully updated and revised with leading-edge practices—and hundreds of new code samples—illustrating the art and science of software construction. Capturing the body of knowledge available from research, academia, and everyday commercial practice, McConnell synthesizes the most effective techniques and must-know principles into clear, pragmatic guidance. No matter what your experience level, development environment, or project size, this book will inform and stimulate your thinking—and help you build the highest quality code.Discover the timeless techniques and str",
+    "cover_path": "books/book_43.jpg"
+  },
+  {
+    "title": "The C Programming Language",
+    "author": "Brian W. Kernighan",
+    "category": "Programming Languages",
+    "description": "Very well known, classic introduction to the C Programming Language. Both a text for learning, a reference, and, to some, the definition of proper C language features and use.",
+    "cover_path": "books/book_44.jpg"
+  },
+  {
+    "title": "Building Microservices",
+    "author": "Sam Newman",
+    "category": "Software Engineering",
+    "description": "A practical and comprehensive reference book on Software Engineering: Building Microservices.",
+    "cover_path": "books/book_45.jpg"
+  },
+  {
+    "title": "Structure and Interpretation of Computer Programs",
+    "author": "Harold Abelson",
+    "category": "Algorithms",
+    "description": "> **Wizard Book** n. Hal Abelson's, Jerry Sussman's and Julie Sussman's Structure and Interpretation of Computer Programs (MIT Press, 1984; ISBN 0-262-01077-1), an excellent computer science text used in introductory courses at MIT. So called because of the wizard on the jacket. One of the bibles of the LISP/Scheme world. Also, less commonly, known as the Purple Book.\r\n\r\n*from The New Hacker's Dictionary, 2nd edition (MIT Press, 1993)*",
+    "cover_path": "books/book_46.jpg"
+  },
+  {
+    "title": "Peopleware",
+    "author": "Tom DeMarco",
+    "category": "Leadership & Management",
+    "description": "A practical and comprehensive reference book on Leadership & Management: Peopleware.",
+    "cover_path": "books/book_47.jpg"
+  },
+  {
+    "title": "Design Patterns",
+    "author": "Erich Gamma",
+    "category": "Software Engineering",
+    "description": "Four software designers present a catalog of simple and succinct solutions to commonly occurring design problems, using Smalltalk and C++ in example code. These 23 patterns allow designers to create more flexible, elegant, and ultimately reusable designs without having to rediscover the design solutions themselves. The authors begin by describing what patterns are and how they can help you design object-oriented software. They go on to systematically name, explain, evaluate, and catalog recurring designs in object-oriented systems.",
+    "cover_path": "books/book_48.jpg"
   }
 ]

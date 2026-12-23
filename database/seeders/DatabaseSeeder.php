@@ -74,7 +74,6 @@ class DatabaseSeeder extends Seeder
         for ($i = 0; $i < 20; $i++) {
             $borrowDate = now()->subDays(rand(1, 30));
             $borrow = Borrow::create([
-                'name' => fake()->sentence(2),
                 'user_id' => $allUserIds[array_rand($allUserIds)],
                 'borrow_date' => $borrowDate->toDateString(),
                 'location' => fake()->city(),
@@ -99,7 +98,10 @@ class DatabaseSeeder extends Seeder
         }
         $users = User::all();
         foreach ($users as $user) {
-            Wallet::updateOrCreate();
+            Wallet::updateOrCreate(
+                ['user_id' => $user->id],
+                ['wallet' => rand(200, 1000)]
+            );
         }
     }
 }
