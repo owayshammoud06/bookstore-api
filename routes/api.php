@@ -13,5 +13,5 @@ Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show')
 
 Route::post('/borrows', [BorrowController::class, 'store']);
 
-// Route::post('/borrows', [BorrowController::class, 'store'])->middleware('auth:sanctum');
+ Route::post('/borrows', [BorrowController::class, 'store']);
 

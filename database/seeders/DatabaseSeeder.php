@@ -8,6 +8,7 @@ use App\Models\Borrow;
 use App\Models\BorrowItem;
 use App\Models\Category;
 use App\Models\User;
+use App\Models\Wallet;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -95,6 +96,10 @@ class DatabaseSeeder extends Seeder
                     'return_date' => $isReturned ? $borrowDate->copy()->addDays(rand(2, 20))->toDateString() : null,
                 ]);
             }
+        }
+        $users = User::all();
+        foreach ($users as $user) {
+            Wallet::updateOrCreate();
         }
     }
 }

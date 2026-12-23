@@ -7,7 +7,7 @@ use Database\Factories\UserFactory;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable ;
+use Illuminate\Notifications\Notifiable;
 
 
 
@@ -50,7 +50,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-         //   'password' => 'hashed',
+            //   'password' => 'hashed',
             'is_admin' => 'boolean'
         ];
     }
@@ -58,5 +58,10 @@ class User extends Authenticatable
     public function borrows()
     {
         return $this->hasMany(Borrow::class);
+    }
+
+    public function wallet()
+    {
+        return $this->hasOne(Wallet::class);
     }
 }
