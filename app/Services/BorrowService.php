@@ -47,7 +47,7 @@ class BorrowService
             }
         }
 
-        if ($sumprices > $user->wallet) {
+        if ($sumprices > $user->wallet->wallet) {
             throw ValidationException::withMessages([
                 'wallet' => ['Insufficient wallet balance.'],
             ]);

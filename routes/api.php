@@ -1,12 +1,17 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\BorrowController;
+
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\JsonApi\Concerns\ResolvesJsonApiElements;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\BookController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\BorrowController;
+
+
+
 ///////لتجربة التوكن 
 Route:: get('auth',function(){
     return response()->json([
@@ -17,6 +22,8 @@ Route:: get('auth',function(){
 Route::get('/authors', [AuthorController::class, 'index']);
 
 Route::get('/books', [BookController::class, 'index']);
+
+Route::get('/categories', [CategoryController::class, 'index']);
 
 Route::post('/register', [AuthController::class, 'register']);
 
@@ -31,3 +38,14 @@ Route::delete('/delete/{book}',[BookController::class,'destroy']);
 Route::put('/update/{book}',[BookController::class,'update']);
 
 Route::post('/borrows', [BorrowController::class, 'store'])->middleware('auth:sanctum');
+
+
+
+
+
+
+
+// Route::middleware('auth:sanctum')->group(function () {
+//     Route::post('/logout', [AuthController::class, 'logout']);
+// });
+

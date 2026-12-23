@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\BorrowResource;
 use Illuminate\Http\Request;
 use App\Services\BorrowService;
 
@@ -25,7 +26,7 @@ class BorrowController extends Controller
         return response()->json([
             'status' => true,
             'message' => 'Borrow request created successfully.',
-            'data' => $borrow->load('items.book'),
+            'data' => new BorrowResource($borrow->load('items.book')),
         ], 201);
     }
 }
