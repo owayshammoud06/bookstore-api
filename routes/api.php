@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\BorrowController;
+use App\Http\Controllers\WalletController;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\JsonApi\Concerns\ResolvesJsonApiElements;
@@ -39,13 +40,17 @@ Route::put('/update/{book}',[BookController::class,'update']);
 
 Route::post('/borrows', [BorrowController::class, 'store'])->middleware('auth:sanctum');
 
+Route::get('/wallet', [WalletController::class, 'showUser'])->middleware('auth:sanctum');
+
+Route::post('/wallet/{user}/deposit',[WalletController::class,'deposit'])->middleware('auth:sanctum')->middleware('admin');
 
 
 
 
 
 
-// Route::middleware('auth:sanctum')->group(function () {
-//     Route::post('/logout', [AuthController::class, 'logout']);
-// });
+
+//  Route::middleware('auth:sanctum')->group(function () {
+//      Route::post('/logout', [AuthController::class, 'logout']);
+//  });
 
