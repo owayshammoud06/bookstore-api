@@ -50,7 +50,8 @@ class Book extends Model
 
             $query->where(function ($subQuery)  use ($wordSearch) {
                 //هاتلي الكتاب إذا كلمة البحث موجودة بعنوان الكتاب، أو موجودة باسم تصنيفه
-                $subQuery->where('title', 'LIKE', "%{$wordSearch}%")->orWhereHas('category', fn($q) => $q->where('name', 'LIKE', "%{$wordSearch}%"));
+                $subQuery->where('title', 'LIKE', "%{$wordSearch}%")->orWhereHas('category', fn($q) => $q->where('name', 'LIKE', "%{$wordSearch}%"))
+                    ->orWhereHas('author', fn($q) => $q->where('name', 'LIKE', "%{$wordSearch}%"));
             });
         }
 

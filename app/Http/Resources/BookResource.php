@@ -19,8 +19,8 @@ class BookResource extends JsonResource
                 'description' => $this->when($request->routeIs('books.show'), $this->description),
                 'cover_url' => asset('storage/' . ($this->cover_path ?? 'books/default.jpg')),
                 'author' => $this->whenLoaded('author', fn() => ['id' => $this->author->id, 'name' => $this->author->name]),
-                // 'category' => $this->whenLoaded('category', fn() => ['id' => $this->category->id, 'name' => $this->category->name]),
-                'category' => $this->category->name
+                'category' => $this->whenLoaded('category', fn() => ['id' => $this->category->id, 'name' => $this->category->name]),
+                //  'category' => $this->category->name
             ];
     }
 }

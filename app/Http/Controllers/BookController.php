@@ -14,11 +14,17 @@ class BookController extends Controller
 
     public function index(Request $request)
     {
-        $request->validate([
-            'search' => ['nullable', 'regex:/^[\p{Arabic}a-zA-Z\s]+$/u'],
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:100', 'regex:/^[\p{Arabic}a-zA-Z0-9\s.\-:&+,]+$/u'],
+            'category_id' => ['nullable', 'integer', 'min:1'],
         ]);
-        $wordSearch = $request->input('search', '');
-        $books = Book::search($wordSearch);
+
+        $wordSearch = $validated['search'] ?? null;
+        // حطينا مشان ما يطلع معنا هيك 
+        // => Undefined array key "category_id"
+        $categoryId = isset($validated['category_id']) ? (int) $validated['category_id'] : null;
+
+        $books = Book::search($wordSearch, $categoryId);
         return  BookResource::collection($books)
             ->response()
             ->setEncodingOptions(JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
@@ -26,10 +32,10 @@ class BookController extends Controller
     public function show($id)
     {
         $book = Book::with(['author', 'category'])->find($id);
-
-        if (!$book) {
+         if (!$book) {
             return response()->json(['message' => 'Book not found'], 404);
         }
+
 
         return new BookResource($book);
     }
