@@ -11,8 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('borrows', function (Blueprint $table) {
-            $table->string('name')->after('id');
+        Schema::table('users', function (Blueprint $table) {
+            $table->decimal('balance',10,2)->default(50.0)->after('email');
+            //
         });
     }
 
@@ -21,8 +22,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('borrows', function (Blueprint $table) {
-            $table->dropColumn('name');
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('balance');
+            //
         });
     }
 };

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('borrows', function (Blueprint $table) {
             $table->id();
             $table->date('borrow_date');
-            $table->text('location');
+            $table->text('location')->nullable();
             $table->string('payment_info')->nullable();
             $table->string('payment_status')->default('pending');
             $table->string('status')->default('pending');

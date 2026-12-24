@@ -8,6 +8,7 @@ use App\Models\Borrow;
 use App\Models\BorrowItem;
 use App\Models\Category;
 use App\Models\User;
+use App\Models\Wallet;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -73,7 +74,6 @@ class DatabaseSeeder extends Seeder
         for ($i = 0; $i < 20; $i++) {
             $borrowDate = now()->subDays(rand(1, 30));
             $borrow = Borrow::create([
-                'name' => fake()->sentence(2),
                 'user_id' => $allUserIds[array_rand($allUserIds)],
                 'borrow_date' => $borrowDate->toDateString(),
                 'location' => fake()->city(),
@@ -95,6 +95,13 @@ class DatabaseSeeder extends Seeder
                     'return_date' => $isReturned ? $borrowDate->copy()->addDays(rand(2, 20))->toDateString() : null,
                 ]);
             }
+        }
+        $users = User::all();
+        foreach ($users as $user) {
+            Wallet::updateOrCreate(
+                ['user_id' => $user->id],
+                ['wallet' => rand(200, 1000)]
+            );
         }
     }
 }

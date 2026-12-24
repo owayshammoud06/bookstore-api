@@ -2,9 +2,7 @@
 
 namespace App\Models;
 
-use GuzzleHttp\Psr7\Query;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
 
 class Book extends Model
 {
@@ -51,6 +49,7 @@ class Book extends Model
         if ($wordSearch) {
 
             $query->where(function ($subQuery)  use ($wordSearch) {
+                //هاتلي الكتاب إذا كلمة البحث موجودة بعنوان الكتاب، أو موجودة باسم تصنيفه
                 $subQuery->where('title', 'LIKE', "%{$wordSearch}%")->orWhereHas('category', fn($q) => $q->where('name', 'LIKE', "%{$wordSearch}%"));
             });
         }
@@ -58,32 +57,10 @@ class Book extends Model
         if ($category_id) {
             $query->where('category_id', $category_id);
         }
-
+        // مع كل كتاب برجع بيانات المولف و التصنيف     
         $query->with(['author', 'category']);
         $query->latest();
         // ورتبهم من الأحدث للأقدم (12 كتاب بالصفحة).
         return  $query->paginate(12)->withQueryString();
     }
 }
-
-/*
-
-// 1. FROM books
-// نقطة البداية: بيفتح جدول الكتب وبيسلّم صفوفه للفلترة.
-
-// 2. WHERE category_id = 1
-// بيفلتر على القسم المطلوب، والناجحين بس بيسلّمهم للقوسين.
-
-// 3. AND ( title LIKE '%Clean%'
-// بيفحص عنوان الكتاب؛ اللي بيطابق بينجح، والباقي بيتسلّم للشرط اللي بعده.
-
-// 4. OR EXISTS (categories: id = book.category_id AND name LIKE '%Clean%') )
-// للي ما طابق عنوانه: بيفحص اسم تصنيفه عبر العلاقة، والناجحين بيتسلّموا للترتيب.
-
-// 5. ORDER BY created_at DESC
-// بيرتّب الكتب اللي صفيت من الأحدث للأقدم، وبيسلّمها للتقسيم.
-
-// 6. LIMIT 12 OFFSET 0
-// بيقصّ 12 كتاب للصفحة المطلوبة، وبيسلّمهم بالأخير لـ SELECT.
-
-*/
