@@ -14,18 +14,12 @@ class WalletController extends Controller
         'amount'=>['required','numeric','gt:0','max:10000'],
         'description'=>['nullable','string','max:255'],
     ]);
-    $updatedBalance=DB::transaction(function() use ($user , $data){
-        $lockedUser=User::whereKey($user->id)->lockForUpdate()->firstOrFail();
-        $lockedUser->increment('balance',$data['amount']);
+    $updatedBalance=$user->depositFund(
+        amount:$data['amount'],
+        description:$data['description']?? null ,
+    );
     
-    Wallet::create([
-        'user_id'=>$lockedUser->id,
-        'type'=>'deposit',
-        'amount'=>$data['amount'],
-        'description'=>$data['description']?? 'deposit the balance from admin to user successfully',
-    ]);
-    return $lockedUser->fresh()->balance;
-   });
+
    return response()-> json([
     'message'=>'the deposit is success',
     'new Balance'=>$updatedBalance,
@@ -37,7 +31,7 @@ public function showUser(Request $request){
 
     return response()->json([
         'balance'=>$user->balance,
-        'transaction'=>$user->Wallet()->latest()->get(),
+        'transaction'=>$user->wallets()->latest()->get(),
     ]);
 }
 }

@@ -9,6 +9,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 
 
 
@@ -19,11 +20,8 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
     use HasApiTokens;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+    
+     
     protected $fillable = [
         'name',
         'email',
@@ -31,6 +29,7 @@ class User extends Authenticatable
         'phone',
         'is_admin',
     ];
+    
 
     /**
      * The attributes that should be hidden for serialization.
@@ -41,19 +40,31 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             //   'password' => 'hashed',
-            'is_admin' => 'boolean'
+            'balance'=>'decimal:2',
+            'is_admin' => 'boolean',
         ];
+    }
+
+    public function depositFund(float | string $amount , ?string $description =null){
+        return DB::transaction(function() use ($amount, $description){
+            $lockedUser=self::whereKey($this->id)->lockForUpdate()->firstOrFail();
+            $lockedUser->increment('balance',$amount);
+            Wallet::create([
+            'user_id'     => $lockedUser->id,
+            'type'        => 'deposit',
+            'amount'      => $amount,
+            'description' => $description ?? 'deposit the balance from admin to user successfully',
+
+            ]);
+            return $lockedUser->fresh()->balance;
+        
+        });
+
     }
 
     public function borrows()
