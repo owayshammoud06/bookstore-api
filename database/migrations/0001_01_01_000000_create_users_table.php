@@ -38,9 +38,9 @@ return new class extends Migration
             $table->longText('payload');
             $table->integer('last_activity')->index();
         });
-        Schema::table('users',function(Blueprint $table) {
-            $table->decimal('balance',0,2)->default(0.00)->after('password');
-          });
+        //Schema::table('users',function(Blueprint $table) {
+          //  $table->decimal('balance',0,2)->default(0.00)->after('password');
+          //});
     }
 
     /**
