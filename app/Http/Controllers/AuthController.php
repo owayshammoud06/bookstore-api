@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use GuzzleHttp\Promise\RejectedPromise;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Wallet;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -15,9 +17,10 @@ class AuthController extends Controller
                 'name'=>'required|string',
                 'email' => 'required|email|max:255|string|unique:users,email',
                 'password' =>'required|min:8|max:100|confirmed',
-                'phone' =>'required|String|min:7|unique:users,phone',
+                'phone' =>'required|string|min:7|unique:users,phone',
                 
             ]);
+            $users=DB::transaction(function()use($request){
            $users= User::create([
                 'name'=>$request->name,
                 'email'=>$request->email,
@@ -25,12 +28,18 @@ class AuthController extends Controller
                 'phone'=>$request->phone,
                 'is_admin'=>false,
             ]);
+            Wallet::create([
+                'user_id'=>$users->id,
+                'wallet'=>50.0,
+            ]);
+            return $users;
+            });
             $token=$users->createToken('auth_token')->plainTextToken;
 
     return response()->json([
         'message'=>'created successfully',
-       'user' => $users,
-       'token'=>$token
+       'user' => $users->load('wallet'),
+       'token'=>$token,
     ], 201);
         }
 
