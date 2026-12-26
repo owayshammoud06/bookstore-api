@@ -65,7 +65,14 @@ class BookController extends Controller
     public function destroy(Book $book)
     {
         /////////////////بده تعديل لحماية الاستعارات لازم نفحص انه الكتاب ما حدا مستعيره قبل الحذف
-
+$hasActiveBorrow=$book->borrowItems()->whereNull('return_date')->whereHas('borrow',function($q){
+    $q->where('status','active');
+})->exists();
+if($hasActiveBorrow){
+    return response()->json([
+        'message'=>'cannot delete the book because is borrowed'
+    ],409);
+}
         $book->delete();
         return response()->json([
             'book' => $book,
