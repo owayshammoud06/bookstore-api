@@ -45,6 +45,8 @@ Route::get('/wallet', [WalletController::class, 'showUser'])->middleware('auth:s
 
 Route::post('/wallet/{user}/deposit',[WalletController::class,'deposit'])->middleware('auth:sanctum')->middleware('admin');
 
+Route::post('/author',[AuthorController::class,'addAuthor'])->middleware('admin');
+
 
 
 

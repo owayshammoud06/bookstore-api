@@ -12,8 +12,8 @@ class AuthController extends Controller
     
         public function register(Request $request){
          $request->validate([
-                'name'=>'required|String',
-                'email' => 'required|email|string|unique:users,email',
+                'name'=>'required|string',
+                'email' => 'required|email|max:255|string|unique:users,email',
                 'password' =>'required|min:8|max:100|confirmed',
                 'phone' =>'required|String|min:7|unique:users,phone',
                 
@@ -38,7 +38,7 @@ class AuthController extends Controller
 
         public function login(Request $request){
             $request->validate([
-                'phone' =>  'required|String|min:7',
+                'phone' =>  'required|string|min:7',
                 'password'=>'required|string',
             ]);
           $user=  User::where('phone',$request->phone)->first();//للوصول الى الايميل في الداتا 

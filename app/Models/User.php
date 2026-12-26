@@ -4,12 +4,15 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Http\Controllers\WalletController;
+use App\Models\Wallet;
 use Database\Factories\UserFactory;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 
 
@@ -52,16 +55,20 @@ class User extends Authenticatable
 
     public function depositFund(float | string $amount , ?string $description =null){
         return DB::transaction(function() use ($amount, $description){
-            $lockedUser=self::whereKey($this->id)->lockForUpdate()->firstOrFail();
-            $lockedUser->increment('balance',$amount);
-            Wallet::create([
-            'user_id'     => $lockedUser->id,
+            $wallet=Wallet::firstOrCreate(
+                ['user_id'=>$this->id],
+                ['wallet'=>0.00]
+                );
+                $lockedWallet=Wallet::whereKey($wallet->id)->lockForUpdate()->firstOrFail();
+                $lockedWallet->increment('wallet', $amount);
+            WalletTransaction::create([
+            'user_id'     => $this->id,
             'type'        => 'deposit',
             'amount'      => $amount,
             'description' => $description ?? 'deposit the balance from admin to user successfully',
 
             ]);
-            return $lockedUser->fresh()->balance;
+            return (string) $lockedWallet->fresh()->wallet;
         
         });
 
@@ -72,8 +79,12 @@ class User extends Authenticatable
         return $this->hasMany(Borrow::class);
     }
 
-    public function wallet(){
-        return $this->hasMany(Wallet::class);
-
-    }
+   public function walletTransactions(): HasMany
+{
+    return $this->hasMany(WalletTransaction::class);
+}
+public function wallet(): HasOne
+{
+    return $this->hasOne(Wallet::class);
+}
 }

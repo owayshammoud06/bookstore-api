@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\Wallet;
+use App\Models\WalletTransaction;
 use App\Models\User;
 
 use Illuminate\Http\Request;
@@ -22,16 +22,19 @@ class WalletController extends Controller
 
    return response()-> json([
     'message'=>'the deposit is success',
+    'user_id'=>$user->id,
     'new Balance'=>$updatedBalance,
    ],200);
 }
-
+////////////عرض سجل حركات المستخدم المالية و رصيده
 public function showUser(Request $request){
     $user=$request->user();
+    $currentBalance=$user->wallet?->wallet ?? '0.00';
+    $transaction=$user->walletTransaction()->latest()->get();
 
     return response()->json([
-        'balance'=>$user->balance,
-        'transaction'=>$user->wallets()->latest()->get(),
+        'balance'=>$currentBalance,
+        'transaction'=>$transaction,
     ]);
 }
 }
