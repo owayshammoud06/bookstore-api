@@ -60,8 +60,6 @@ class Book extends Model
         }
         // مع كل كتاب برجع بيانات المولف و التصنيف     
         $query->with(['author', 'category']);
-        $query->latest();
-        // ورتبهم من الأحدث للأقدم (12 كتاب بالصفحة).
-        return  $query->paginate(12)->withQueryString();
+        return $query->orderBy('id', 'asc')->paginate(12)->withQueryString();
     }
 }
